@@ -1,0 +1,49 @@
+<?php
+session_start();
+require "db.php";
+
+if(!isset($_SESSION["admin"])) {
+    header("Location: admin_login.php");
+    exit;
+}
+
+$stmt = $pdo->query("SELECT * FROM contact_messages ORDER BY date_sent DESC");
+$messages = $stmt->fetchAll();
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<p>Welcome, <?php echo $_SESSION["admin"]; ?></p>
+
+<a href="admin_logout.php">Logout</a>
+
+<hr>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Message</th>
+    <th>Date Sent</th>
+</tr>
+
+<?php foreach($messages as $m): ?>
+<tr>
+    <td><?= $m["name"] ?></td>
+    <td><?= $m["email"] ?></td>
+    <td><?= $m["message"] ?></td>
+    <td><?= $m["date_sent"] ?></td>
+</tr>
+<?php endforeach; ?>
+
+</table>
+
+</body>
+</html>
